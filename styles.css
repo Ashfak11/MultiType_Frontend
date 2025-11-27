@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500&family=Roboto+Mono:ital@0;1&display=swap');
+:root{
+    --bgColor: #333;
+    --textPrimary: #fff;
+    --textSecondary: #666;
+    --primaryColor: #fd4;
+}
+/* this was for the title */
+body{
+    font-family: "Quicksand", sans-serif;
+    background-color: var(--bgColor);
+    color: var(--textPrimary);
+    font-size: 1.4rem;
+}
+/* centering the brand */
+main{
+    width: 600px;
+    margin: 50px auto;
+
+}
+/* Text heading */
+h1{
+    color: var(--textPrimary);
+}
+/* for the logo */
+h1 svg {
+    width: 30px;
+    fill: var(--primaryColor);
+}
+/* the location of score and reset button */
+#header{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 20px 6px 30px;
+}
+#buttons{
+    text-align: right;
+}
+#info{
+    color: var(--primaryColor);
+}
+button{
+    /* these were for the reset button */
+    background: rgba(255,255,255,.2);
+    border: 0;
+    color: rgba(255,255,255,.5);
+    padding: 5px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+
+}
+/* this show how much lines of random words we wanna show */
+div#game{
+    line-height: 35px;
+    height: 105px; /* 3*the line-height */
+    overflow: hidden;
+    /* for focus error to show above or smth */
+    position: relative;
+}
+/* if correct it would be white or else red */
+div#game:focus{
+    outline:0;
+}
+/* blur logic */
+#words{
+    filter: blur(4px);
+    color: var(--textSecondary);
+    transition: transform 0.1s linear; /* added for smooth container movement */
+    /* reason: this will help move words smoothly instead of cursor jumping up/down */
+}
+#game:focus #words{
+    filter:blur(0)
+}
+/* focus error */
+#focus-error{
+    position: absolute;
+    inset:0;
+    text-align: center;
+    padding-top: 35px;
+}
+#game:focus #focus-error{
+    display: none;
+}
+/* styling the div words after formatting the div "words"*/
+div.word{
+    display: inline-block;
+    font-family: 'Roboto Mono', monospace;
+    margin : 0 5px;
+}
+/* when the letter is wrong show it in red and when it is right show it in white */
+.letter.correct{
+    color: #fff;
+}
+.letter.incorrect{
+    color: #f55;
+}
+/* Blinking animations */
+/* @keyframes blink{
+    0%{
+        opacity: 1;
+    }
+    50%{
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+} */
+/* for div id = "cursor" */
+#cursor{
+    display: none; /* hidden until typing starts */
+    width: 2px;
+    height: 1.6rem;
+    background: var(--primaryColor);
+    position: absolute;
+    top: 0; /* reset top to 0 so it doesn't appear out of nowhere */
+    left: 0; /* reset left so we always calculate from JS */
+    /* animation: blink .3s infinite; */ /* disabled blinking for smoother experience */
+    transition: transform 0.05s linear; /* use transform instead of top/left for smoother cursor */
+    /* reason: smoother cursor updates and prevents it from jumping with lines */
+}
+#game:focus #cursor{
+    display: block;
+}
+
+/* game over styles */
+#game.over #words{
+    opacity: .5;
+    filter: blur(0px);
+}
+#game.over:focus #cursor{
+    display: none;
+}
+#game.over #focus-error {
+    display: none;
+}
